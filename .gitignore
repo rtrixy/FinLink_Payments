@@ -4,3 +4,10 @@ target/
 dbt_packages/
 logs/
 dbt_internal_packages/
+
+# Données nettoyées (régénérées par le notebook)
+data/clean/
+.ipynb_checkpoints/
+.DS_Store
+*.json
+.env
