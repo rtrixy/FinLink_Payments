@@ -77,5 +77,3 @@ Le notebook lit `data/raw/` et écrit les fichiers nettoyés dans `data/clean/`.
 ## Stack
 Airflow · Google BigQuery · dbt · Power BI (DAX) · Python (pandas, scikit-learn) · SQL
 
-## Auteur
-**Rudy Tripier**, analyste fraude et paiement, en reconversion data.
