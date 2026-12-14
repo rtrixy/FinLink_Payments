@@ -4,7 +4,7 @@
 
 > **En bref** : ce projet met en place une chaîne complète, de Google Sheets jusqu'à Power BI, en passant par Airflow, BigQuery et dbt, pour mesurer le coût des litiges d'un prestataire de paiement. Les litiges coûtent **68 k€ par an, soit 1,22 % du CA approuvé**. Un modèle de scoring a aussi été testé, avec une conclusion assumée : les données actuelles ne permettent pas encore de prédire les litiges.
 
-*Projet final de la formation Data Analyst & IA (La Capsule, juin 2026). L'entreprise et les données sont fictives, fournies dans le cadre du cas pratique.*
+*L'entreprise et les données sont fictives, fournies dans le cadre du cas pratique.*
 
 ## Contexte
 FinLink Payments est un prestataire de paiement en ligne. Ses équipes Risque et Back-office veulent comprendre :
@@ -49,7 +49,7 @@ Google Sheets ──► Airflow (extraction + nettoyage technique) ──► Big
 |---|---|---|
 | ![](reports/figures/powerbi_2_risque_client.png) | ![](reports/figures/powerbi_3_risque_geo.png) | ![](reports/figures/powerbi_4_litiges.png) |
 
-### Machine learning : une conclusion honnête
+### Machine learning : 
 - **Random Forest (prédiction d'un litige)** : AUC de 0,50. Avec les variables disponibles, le modèle ne fait pas mieux que le hasard. Les données manquent de signaux comportementaux (vélocité, habitudes de montant, horaires). J'en conclus qu'il faut enrichir les données avant d'envisager un scoring, plutôt que de présenter un modèle trompeur.
 - **K-Means (segmentation clients)** : il isole un groupe de **402 clients avec 23 % de taux de litiges**, contre environ 2,5 % pour les autres. Ce groupe est plus utile à cibler qu'un segment CRM entier : viser les Bronze/Silver, qui concentrent le volume de litiges, génèrerait surtout des fausses alertes.
 
