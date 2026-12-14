@@ -24,8 +24,7 @@ Chaque mesure est à créer dans Power BI via **Modélisation > Nouvelle mesure*
 | `dim_date` | Dimension | Axe temporel commun aux deux facts |
 | `mart_analyse_risque` | Option | Table « Top clients à risque » (page 2) — sans relation |
 
-**Ne pas charger** : les stagings (couche technique) ni `mart_analyse_litige`
-(redondant avec `fact_litiges` côté Power BI).
+**Ne pas charger** : les stagings (couche technique).
 
 ### Préparation (Power Query)
 1. Dans `fact_transactions` : **Ajouter une colonne > Colonne personnalisée** →
