@@ -51,7 +51,7 @@ Google Sheets ──► Airflow (extraction + nettoyage technique) ──► Big
 
 ### Machine learning : 
 - **Random Forest (prédiction d'un litige)** : AUC de 0,50. Avec les variables disponibles, le modèle ne fait pas mieux que le hasard. Les données manquent de signaux comportementaux (vélocité, habitudes de montant, horaires). J'en conclus qu'il faut enrichir les données avant d'envisager un scoring, plutôt que de présenter un modèle trompeur.
-- **K-Means (segmentation clients)** : il isole un groupe de **402 clients avec 23 % de taux de litiges**, contre environ 2,5 % pour les autres. Ce groupe est plus utile à cibler qu'un segment CRM entier : viser les Bronze/Silver, qui concentrent le volume de litiges, génèrerait surtout des fausses alertes.
+- **K-Means (segmentation clients)** : il isole un groupe de **402 clients dont le taux de litiges historique (CRM) atteint 23 %**, contre environ 2,5 % pour les autres. Limite que j'ai relevée : ce taux fait partie des variables du clustering, le groupe le reprend donc en partie. Sur les litiges observés pendant la période, il se situe autour de 3,2 % des transactions, proche des autres groupes ; c'est le groupe des gros paniers qui est le plus exposé (environ 3,8 %). Le clustering confirme surtout qu'un ciblage par segment CRM entier (Bronze/Silver, qui concentrent le volume de litiges) génèrerait beaucoup de fausses alertes. Prochaine étape : refaire la segmentation sans les variables de litiges.
 
 ![Segmentation K-Means](reports/figures/ml_kmeans_clusters.png)
 
@@ -63,16 +63,19 @@ Google Sheets ──► Airflow (extraction + nettoyage technique) ──► Big
 ├── powerbi/        # export PDF du dashboard et documentation des mesures DAX
 ├── data/raw/       # les 4 sources CSV (données fictives)
 ├── reports/figures # graphiques et captures du dashboard
-└── dbt_project.yml
+├── dbt_project.yml
+└── requirements.txt
 ```
 
 ## Lancer le notebook
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install pandas numpy matplotlib seaborn scikit-learn jupyter
+pip install -r requirements.txt
 jupyter notebook notebooks/analyse_fraude_finlink.ipynb
 ```
-Le notebook lit `data/raw/` et écrit les fichiers nettoyés dans `data/clean/`.
+Le notebook lit `data/raw/` et écrit les fichiers nettoyés dans `data/clean/` (dossier créé automatiquement).
+
+La partie dbt et le DAG Airflow nécessitent un projet Google BigQuery et ne se lancent pas en local sans configuration : le code est fourni pour lecture.
 
 ## Stack
 Airflow · Google BigQuery · dbt · Power BI (DAX) · Python (pandas, scikit-learn) · SQL
